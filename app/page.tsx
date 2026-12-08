@@ -38,7 +38,7 @@ function ProjectBlock({ p }: { p: Project }) {
         </div>
       )}
       <div className="part">
-        <h4>{p.builtTitle ?? "What I built"}</h4>
+        <h4>What I built</h4>
         <ul>
           {p.built.map((b) => (
             <li key={b}>

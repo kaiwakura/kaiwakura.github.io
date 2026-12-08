@@ -23,13 +23,32 @@ export type Project = {
   codeUrl?: string;
   highlights: { title: string; text: string }[];
   problem?: string;
-  builtTitle?: string;
   built: string[];
   stack: string[];
 };
 
 // Main project (use **text** for bold in "built")
 export const projects: Project[] = [
+  {
+    slug: "visalens",
+    title: "VisaLens",
+    subtitle: "Machine Learning & Visa Sponsorship Analytics",
+    summary:
+      "A platform that helps international students find companies with visa sponsorship potential. VisaLens uses machine learning and millions of government records to predict future sponsorship activity and provide personalized career insights.",
+    liveUrl: "https://visalens.streamlit.app/",
+    codeUrl: "https://github.com/kaiwakura/VisaLens",
+    highlights: [
+      { title: "0.894 ROC-AUC", text: "XGBoost model performance" },
+      { title: "391K+ companies", text: "Searchable employer database" },
+      { title: "7.47M records", text: "Government LCA data" },
+    ],
+    built: [
+      "**Sponsorship prediction.** Developed an XGBoost model to predict future employer sponsorship activity.",
+      "**Data pipeline.** Built a pipeline integrating multiple federal government datasets.",
+      "**Explainable results.** Implemented explainable predictions using SHAP and personalized career compatibility scoring.",
+    ],
+    stack: ["Python", "XGBoost", "Scikit-learn", "Pandas", "SHAP", "Streamlit", "Machine Learning"],
+  },
   {
     slug: "gymschedulebot",
     title: "GymScheduleBot",
@@ -52,26 +71,6 @@ export const projects: Project[] = [
       "**Privacy-focused Google integration.** Starts with read-only access and asks for write access only when you sync, limited to a dedicated GymScheduleBot calendar.",
     ],
     stack: ["Python", "FastAPI", "Jinja2", "JavaScript", "HTML/CSS", "Gemini API", "Google Calendar API", "OAuth 2.0", "pytest", "GitHub Actions", "Render"],
-  },
-  {
-    slug: "visalens",
-    title: "VisaLens",
-    subtitle: "Machine Learning-Powered Visa Sponsorship Analytics",
-    summary:
-      "A machine learning-powered platform that helps international students identify companies with visa sponsorship potential. VisaLens integrates millions of government records and uses XGBoost to predict future employer sponsorship activity, while providing international student employment history and personalized career compatibility insights.",
-    highlights: [
-      { title: "0.894 ROC-AUC", text: "XGBoost classifier, 0.836 PR-AUC on held-out FY2026 data" },
-      { title: "7.47M LCA records", text: "391,000+ searchable employers from federal datasets" },
-      { title: "132 automated tests", text: "Behind a responsive, explainable app" },
-    ],
-    builtTitle: "Technical highlights",
-    built: [
-      "Trained an **XGBoost classification model** achieving **0.894 ROC-AUC** and **0.836 PR-AUC** on held-out FY2026 data.",
-      "Integrated federal government datasets covering over **391,000 searchable employers** and **7.47 million LCA records**.",
-      "Implemented **SHAP-based prediction explanations** and personalized career compatibility scoring.",
-      "Developed a responsive application supported by **132 automated tests**.",
-    ],
-    stack: ["Python", "Machine Learning", "XGBoost", "Scikit-learn", "Pandas", "SHAP", "Streamlit", "Data Engineering"],
   },
 ];
 
